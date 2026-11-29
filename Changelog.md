@@ -9,6 +9,7 @@
 * Added Work Progress column, including total Remaining Work and total Completed Work.
 * Higlight selected row.
 * Export to mermaid gantt.
+* Export to mermaid kanban.
 
 ### Changed
 * The libraries in use have been updated to the latest versions.

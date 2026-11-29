@@ -541,6 +541,54 @@ define([
 
 
     /**
+     * Downloads the timeline as an mermaid kanban.
+     */
+    Model.prototype.downloadMermaidKanban = function () {
+        const data = [
+            "kanban"
+        ];
+        
+        const grouped = this.wits().reduce((acc, obj) => {
+            const key = obj.state;
+
+            if (!acc[key]) {
+                acc[key] = [];
+            }
+
+            acc[key].push(obj);
+
+            return acc;
+        }, {});
+
+        const stateOrder = this.states().flatMap((item) => item.name.split(",").map(name => name.trim()));
+        const sortedEntries = Object.entries(grouped).sort(([stateA], [stateB]) => {
+            const indexA = stateOrder.indexOf(stateA);
+            const indexB = stateOrder.indexOf(stateB);
+
+            return (indexA === -1 ? Infinity : indexA) - (indexB === -1 ? Infinity : indexB);
+        });
+
+        sortedEntries.forEach(([state, items]) => {
+            data.push(`    [${state}]`);
+            items.forEach(item => {
+                data.push(`        wit${item.id}[${item.title}]@{ ticket: ${item.id}, assigned: '${item.assignedTo || ""}', priority: ${item.priority === 1 ? "Very High" : item.priority === 2 ? "High" : item.priority === 3 ? "Low" : "Very Low" } }`);
+            });
+        });
+
+        const blob = new Blob([data.join("\n")], { type: "text/plain" });
+        api
+            .getClient(witApi.WorkItemTrackingRestClient)
+            .createAttachment(blob, this.project.id, `${this.query.name}_kanban_${(new Date()).toISOString().split(".").shift().replace(/(-|:)/gi,"")}.mmd`)
+            .then((response) => sdk.getService(api.CommonServiceIds.HostNavigationService).then((service) => service.openNewWindow(response.url)))
+            .catch(error => {
+                this.message("Unable to download the Gantt chart as an mermaid kanban.");
+                console.warn(`App : downloadMermaidGantt() : Unable to download the Gantt chart as an mermaid kanban.`);
+                console.warn(error);
+            });
+    };
+
+
+    /**
      * Downloads the timeline as an png image.
      */
     Model.prototype.downloadImage = function () {
