@@ -571,7 +571,7 @@ define([
         sortedEntries.forEach(([state, items]) => {
             data.push(`    [${state}]`);
             items.forEach(item => {
-                data.push(`        wit${item.id}[${item.title}]@{ ticket: ${item.id}, assigned: '${item.assignedTo || ""}', priority: ${item.priority === 1 ? "Very High" : item.priority === 2 ? "High" : item.priority === 3 ? "Low" : "Very Low" } }`);
+                data.push(`        wit${item.id}[${item.title.replace(/[()]/g, "")}]@{ ticket: ${item.id}, assigned: '${(item.assignedTo || "").length ? "<br>" + item.assignedTo : ""}', priority: ${item.priority === 1 ? "Very High" : item.priority === 2 ? "High" : item.priority === 3 ? "Low" : "Very Low" } }`);
             });
         });
 
