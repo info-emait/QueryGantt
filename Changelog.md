@@ -8,6 +8,7 @@
 * Edit of work item can be triggered by double click.
 * Added Work Progress column, including total Remaining Work and total Completed Work.
 * Higlight selected row.
+* Export to mermaid gantt.
 
 ### Changed
 * The libraries in use have been updated to the latest versions.

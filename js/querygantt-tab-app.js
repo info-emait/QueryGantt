@@ -498,6 +498,49 @@ define([
 
 
     /**
+     * Downloads the timeline as an mermaid gantt.
+     */
+    Model.prototype.downloadMermaidGantt = function () {
+        const data = [
+            "gantt",
+            `    title ${this.query.name}`,
+            "    dateFormat YYYY-MM-DD"
+        ];
+        const today = new Date();
+        const tomorrow = new Date(today);
+        tomorrow.setDate(tomorrow.getDate() + 1);
+
+        function formatDate(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, "0");
+            const day = String(date.getDate()).padStart(2, "0");
+
+            return `${year}-${month}-${day}`;
+        }
+
+        const typesOther = this.typesOther();
+        const types = this.types();
+
+        this.wits().forEach((wit) => {
+            const type = ((typesOther.find((to) => to.project === wit.project) || {}).types || types).find((t) => t.name === wit.type) || {};
+            const state = type.states.find((s) => s.name === wit.state) || {};
+            data.push(`        ${wit.title.replace(/\r?\n/g, ' ')} :${wit.priority === 1 ? "crit, " : ""}${state.category === "InProgress" ? "active, " : ""}${state.category === "Completed" ? "done, " : ""}wit${wit.id}, ${formatDate(wit.startDate || wit.iterationStartDate || today)}, ${formatDate(wit.targetDate || wit.iterationTargetDate || tomorrow)}`);
+        });
+
+        const blob = new Blob([data.join("\n")], { type: "text/plain" });
+        api
+            .getClient(witApi.WorkItemTrackingRestClient)
+            .createAttachment(blob, this.project.id, `${this.query.name}_gantt_${(new Date()).toISOString().split(".").shift().replace(/(-|:)/gi,"")}.mmd`)
+            .then((response) => sdk.getService(api.CommonServiceIds.HostNavigationService).then((service) => service.openNewWindow(response.url)))
+            .catch(error => {
+                this.message("Unable to download the Gantt chart as an mermaid gantt.");
+                console.warn(`App : downloadMermaidGantt() : Unable to download the Gantt chart as an mermaid gantt.`);
+                console.warn(error);
+            });
+    };
+
+
+    /**
      * Downloads the timeline as an png image.
      */
     Model.prototype.downloadImage = function () {
