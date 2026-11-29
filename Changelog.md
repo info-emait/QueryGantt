@@ -13,6 +13,7 @@
 * The libraries in use have been updated to the latest versions.
 * Side detail panel used for work item edits has been replaced with native work item edit form.
 * Changed the visualization of fields: Effort, Remaining Work, Completed Work, Assigned To.
+* Changed the visual appearance of the Open configuration and Download buttons.
 
 ### Fixed
 * Fixed multiple initilization calls during startup, which slow down the rendering.

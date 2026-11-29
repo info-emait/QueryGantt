@@ -46,8 +46,8 @@
                                         <div class="bolt-header-title body-xl m" role="heading" data-bind="text: query.name + ' (' + filteredWits().length + ')'"></div>
                                     </div>
                                 </div>
-                                <div class="bolt-header-commandbar bolt-button-group flex-row justify-end">
-                                    <div class="bolt-header-commandbar-button-group flex-row flex-center scroll-hidden">
+                                <div class="bolt-header-commandbar bolt-button-group flex-row justify-end" style="overflow: visible">
+                                    <div class="bolt-header-commandbar-button-group flex-row flex-center -scroll-hidden" style="position: relative">
                                         <button class="bolt-header-command-item-button bolt-button bolt-icon-button enabled subtle icon-only bolt-focus-treatment margin-left-8" tabindex="0" type="button" title="Refresh data"
                                                 data-bind="click: refresh">
                                             <span class="fluent-icons-enabled">
@@ -84,26 +84,60 @@
                                                 <span aria-hidden="true" class="left-icon flex-noshrink fabric-icon ms-Icon--ChevronRight medium"></span>
                                             </span>
                                         </button>
-                                        <button class="bolt-header-command-item-button bolt-button bolt-icon-button enabled subtle icon-only bolt-focus-treatment margin-left-8" tabindex="0" type="button" title="Open configuration"
+                                        <button class="bolt-header-command-item-button bolt-button bolt-icon-button enabled bolt-focus-treatment margin-left-8" tabindex="0" type="button" title="Open configuration"
                                                 data-bind="click: openSettings">
                                             <span class="fluent-icons-enabled">
-                                                <span aria-hidden="true" class="left-icon flex-noshrink fabric-icon ms-Icon--Settings medium"></span>
+                                                <span class="left-icon flex-noshrink fabric-icon ms-Icon--Settings medium"></span>
                                             </span>
-                                        </button>
-                                        <button class="bolt-header-command-item-button bolt-button bolt-icon-button enabled bolt-focus-treatment margin-left-8" tabindex="0" type="button"
-                                                data-bind="click: download">
-                                            <span class="fluent-icons-enabled">
-                                                <span class="left-icon flex-noshrink fabric-icon ms-Icon--Download medium"></span>
-                                            </span>
-                                            <span class="bolt-button-text body-m">XLSX</span>
+                                            <span class="bolt-button-text body-m">Configuration</span>
                                         </button>                                        
                                         <button class="bolt-header-command-item-button bolt-button bolt-icon-button enabled bolt-focus-treatment margin-left-8" tabindex="0" type="button"
-                                                data-bind="click: downloadImage">
-                                            <span class="fluent-icons-enabled">
-                                                <span class="left-icon flex-noshrink fabric-icon ms-Icon--Download medium"></span>
+                                                data-popup-id="download-popup"
+                                                data-bind="click: popup.bind($root), css: { 'active': popupId() === 'download-popup' }">
+                                            <span class="bolt-button-text body-m" style="pointer-events: none">Download</span>
+                                            <span class="fluent-icons-enabled" style="pointer-events: none">
+                                                <span class="right-icon flex-noshrink fabric-icon ms-Icon--ChevronDownMed small" style="padding-left: 10px"></span>
                                             </span>
-                                            <span class="bolt-button-text body-m">PNG</span>
                                         </button>
+                                        <div id="download-popup" class="bolt-callout absolute flex-row" tabindex="-1" style="display:none;z-index:2"
+                                             data-bind="visible: popupId() === 'download-popup', style: { top: popupTop, left: popupLeft }">
+                                            <div class="bolt-contextual-menu flex-column custom-scrollbar depth-8 bolt-callout-content bolt-callout-shadow" role="dialog">
+                                                <div class="bolt-contextualmenu-container">
+                                                    <div class="bolt-menu-container no-outline" tabindex="-1">
+                                                        <div class="bolt-menu-spacer"></div>
+                                                        <table class="bolt-menu bolt-list body-m relative scroll-hidden" role="menu" tabindex="0">
+                                                            <tbody class="relative" role="presentation">
+                                                                <tr class="bolt-menuitem-row bolt-list-row bolt-menuitem-row-normal cursor-pointer"role="menuitem" tabindex="-1"
+                                                                    data-bind="click: () => { popup(); download(); }">
+                                                                    <td class="bolt-menuitem-cell bolt-list-cell">
+                                                                        <div class="bolt-menuitem-cell-content flex-row"></div>
+                                                                    </td>
+                                                                    <td class="bolt-menuitem-cell bolt-list-cell">
+                                                                        <div id="__bolt-one-text" class="bolt-menuitem-cell-content bolt-menuitem-cell-text flex-row">Xlsx</div>
+                                                                    </td>
+                                                                    <td class="bolt-menuitem-cell bolt-list-cell">
+                                                                        <div class="bolt-menuitem-cell-content flex-row"></div>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="bolt-menuitem-row bolt-list-row bolt-menuitem-row-normal cursor-pointer" role="menuitem" tabindex="-1"
+                                                                    data-bind="click: () => { popup(); downloadImage(); }">
+                                                                    <td class="bolt-menuitem-cell bolt-list-cell">
+                                                                        <div class="bolt-menuitem-cell-content flex-row"></div>
+                                                                    </td>
+                                                                    <td class="bolt-menuitem-cell bolt-list-cell">
+                                                                        <div id="__bolt-two-text" class="bolt-menuitem-cell-content bolt-menuitem-cell-text flex-row">Png</div>
+                                                                    </td>
+                                                                    <td class="bolt-menuitem-cell bolt-list-cell">
+                                                                        <div class="bolt-menuitem-cell-content flex-row"></div>
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                        <div class="bolt-menu-spacer"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

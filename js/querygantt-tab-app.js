@@ -107,6 +107,10 @@ define([
         this.getAreasFilter = ko.computed(this._getAreasFilter, this);
         this.getParentsFilter = ko.computed(this._getParentsFilter, this);
         this.showDetail = ko.computed(this._showDetail, this);
+
+        this.popupId = ko.observable(null);
+        this.popupTop = ko.observable("-9999px");
+        this.popupLeft = ko.observable("-9999px");
     };
 
     //#endregion
@@ -381,6 +385,53 @@ define([
             .then((service) => service.openNewWindow(url));
     };
 
+
+    /**
+     * Shows or hide popup.
+     * 
+     * @param {object} component Component instance.
+     * @param {object} e Event arguments.
+     */
+    Model.prototype.popup = function (component, e = {}) {
+        const lastPopupId = this.popupId(); 
+        if (this.popupId() != null) {
+            this.popupId(null);
+            this.popupTop("-9999px");
+            this.popupLeft("-9999px");
+        }
+
+        const target = e.target;
+        if (!target || typeof(target.getAttribute) !== "function") {
+            return;
+        }
+
+        const popupId = target.getAttribute("data-popup-id") || "";
+        const popup = doc.getElementById(popupId);
+        if (!popupId.length || !popup) {
+            return;
+        }
+
+        if (popupId === lastPopupId) {
+            return;
+        }
+
+        this.popupId(popupId);
+        setTimeout(() => {
+            const element = target.parentElement || target.parentNode;
+
+            let top = Math.floor(target.getBoundingClientRect().top + doc.body.scrollTop)
+                - Math.floor(element.getBoundingClientRect().top + doc.body.scrollTop)
+                + Math.floor(target.getBoundingClientRect().height);
+            let left = Math.floor(target.getBoundingClientRect().left + doc.body.scrollLeft)
+                - Math.floor(element.getBoundingClientRect().left + doc.body.scrollLeft)
+                + Math.floor(target.getBoundingClientRect().width)
+                - Math.floor(popup.getBoundingClientRect().width);
+
+            this.popupTop(top + "px");
+            this.popupLeft(left + "px");
+        }, 1);
+    };
+    
 
     /**
      * Updates the work item.
