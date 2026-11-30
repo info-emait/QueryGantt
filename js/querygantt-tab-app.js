@@ -767,6 +767,8 @@ define([
      * Reloads the data.
      */
     Model.prototype.refresh = function () {
+        initPromise = null;
+        
         this.isLoading(true);
         this.action("_timeline_refreshAction");
         this.current(null);
