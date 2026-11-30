@@ -27,17 +27,17 @@
                 </div>
                 <div class="flex-row margin-top-16 margin-bottom-16" style="display: none" data-bind="ifnot: isLoading, visible: filteredWits().length">
                     <div class="flex-grow bolt-table-card bolt-card-with-header bolt-card flex-column depth-8 bolt-card-white">
-                        <div class="bolt-card-header bolt-header bolt-header-with-commandbar bolt-header-with-back-button flex-row flex-noshrink flex-start bolt-default-horizontal-spacing bolt-header-default">
+                        <div class="bolt-card-header bolt-header bolt-header-with-commandbar bolt-header-with-back-button flex-row flex-noshrink flex-center bolt-default-horizontal-spacing bolt-header-default">
                             <button class="bolt-header-back-button justify-end bolt-button bolt-icon-button enabled subtle icon-only bolt-focus-treatment" role="button" tabindex="0" type="button" title="Expand all"
                                     data-bind="click: expand, css: { disabled: queryType() === 'flat' }">
                                 <span class="fluent-icons-enabled">
-                                    <span class="left-icon flex-noshrink fabric-icon ms-Icon--Add"></span>
+                                    <span class="left-icon flex-noshrink fabric-icon ms-Icon--Add small"></span>
                                 </span>
                             </button>
                             <button class="bolt-header-back-button justify-end bolt-button bolt-icon-button enabled subtle icon-only bolt-focus-treatment" role="button" tabindex="0" type="button" title="Collapse all"
                                     data-bind="click: collapse, css: { disabled: queryType() === 'flat' }">
                                 <span class="fluent-icons-enabled">
-                                    <span class="left-icon flex-noshrink fabric-icon ms-Icon--Remove"></span>
+                                    <span class="left-icon flex-noshrink fabric-icon ms-Icon--Remove small"></span>
                                 </span>
                             </button>                            
                             <div class="bolt-header-content-area flex-row flex-grow flex-self-stretch">

@@ -51,7 +51,7 @@ define([
 
         this.showFields = ko.observableArray(Array.isArray(args.showFields) ? args.showFields : ["duration"]).extend({ rateLimit: { timeout: 1000, method: "notifyWhenChangesStop" } });
 
-        this.isLoading = ko.observable(true);
+        this.isLoading = ko.observable(true).extend({ rateLimit: { timeout: 100, method: "notifyWhenChangesStop" } });
         this.types = ko.observableArray([]);
         this.typesOther = ko.observableArray([]);
         this.icons = ko.observable({});
@@ -1077,7 +1077,8 @@ define([
     Model.prototype._getFilteredWits = function () {
         const wits = this.wits();
         const filter = this.filter();
-        
+        const isLoading = this.isLoading();
+
         let items = wits;
 
         if (filter.keywords) {
@@ -1135,7 +1136,7 @@ define([
             }
         }
         
-        this.zero((wits.length && !items.length) || !wits.length ? { title: "No results match the query", text: "Please change the filtering criteria." } : null);
+        this.zero((wits.length && !items.length) || (!wits.length && !isLoading)? { title: "No results match the query", text: "Please change the filtering criteria." } : null);
 
         return items;
     };
