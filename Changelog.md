@@ -4,21 +4,21 @@
 ## QueryGantt v1.5.3
 
 ### Added
-* If Start Date and Target Date are not set, the start and end of the item is calculated from the work item's Iteration path.
-* Edit of work item can be triggered by double click.
-* Added Work Progress column, including total Remaining Work and total Completed Work.
-* Higlight selected row.
-* Export to mermaid gantt.
-* Export to mermaid kanban.
+* If the Start Date and Target Date are not set, the item's start and end dates are automatically calculated based on the work item's Iteration Path.
+* Work items can now be edited by double-clicking them.
+* Added a Work Progress column displaying the total Remaining Work and Completed Work.
+* Added highlighting for the selected row.
+* Added export to Mermaid Gantt diagrams.
+* Added export to Mermaid Kanban boards.
 
 ### Changed
-* The libraries in use have been updated to the latest versions.
-* Side detail panel used for work item edits has been replaced with native work item edit form.
-* Changed the visualization of fields: Effort, Remaining Work, Completed Work, Assigned To.
-* Changed the visual appearance of the Open configuration and Download buttons.
+* Updated the libraries used by the application to their latest versions.
+* Replaced the side detail panel used for editing work items with the native work item editing form.
+* Updated the visualization of the Effort, Remaining Work, Completed Work, and Assigned To fields.
+* Updated the visual appearance of the Open Configuration and Download buttons.
 
 ### Fixed
-* Fixed multiple initilization calls during startup, which slow down the rendering.
+* Fixed multiple initialization calls during startup that were slowing down rendering.
 
 
 
