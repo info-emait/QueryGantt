@@ -521,7 +521,7 @@ define([
         const typesOther = this.typesOther();
         const types = this.types();
 
-        this.wits().forEach((wit) => {
+        this.filteredWits().forEach((wit) => {
             const type = ((typesOther.find((to) => to.project === wit.project) || {}).types || types).find((t) => t.name === wit.type) || {};
             const state = type.states.find((s) => s.name === wit.state) || {};
             data.push(`        ${wit.title.replace(/\r?\n/g, ' ')} :${wit.priority === 1 ? "crit, " : ""}${state.category === "InProgress" ? "active, " : ""}${state.category === "Completed" ? "done, " : ""}wit${wit.id}, ${formatDate(wit.startDate || wit.iterationStartDate || today)}, ${formatDate(wit.targetDate || wit.iterationTargetDate || tomorrow)}`);
@@ -548,7 +548,7 @@ define([
             "kanban"
         ];
         
-        const grouped = this.wits().reduce((acc, obj) => {
+        const grouped = this.filteredWits().reduce((acc, obj) => {
             const key = obj.state;
 
             if (!acc[key]) {
